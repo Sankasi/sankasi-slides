@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Slides
+GenericName=Presentation
+Comment=Create and present slide decks
+Exec=sankasi-slides %F
+TryExec=sankasi-slides
+Icon=sankasi-slides
+Terminal=false
+StartupNotify=true
+StartupWMClass=sankasi-slides
+Categories=Office;Presentation;
+MimeType=application/x-sankasi-slides;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.openxmlformats-officedocument.presentationml.template;application/vnd.openxmlformats-officedocument.presentationml.slideshow;application/vnd.ms-powerpoint;
+Keywords=presentation;slides;slide show;deck;pptx;keynote;powerpoint;
