@@ -96,7 +96,7 @@ pub(super) fn print(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &
         Stack::new().wrap_width(WrapWidth::Column).show(ui, |ui, _| {
             let good_range = slides.as_ref().is_ok_and(|slides| !slides.is_empty());
             let detail = if app.host.files().can_pick() {
-                "Slides prints through a PDF: it opens in your PDF viewer, where you choose the printer."
+                "Slides prints through a PDF: it is saved, ready to print from your PDF viewer."
             } else {
                 "Slides prints through a PDF: it is saved, ready to print from your PDF viewer."
             };

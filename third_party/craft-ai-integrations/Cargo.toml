@@ -40,6 +40,8 @@ egui = { path = "../egui/crates/egui" }
 egui-winit = { path = "../egui/crates/egui-winit" }
 egui-wgpu = { path = "../egui/crates/egui-wgpu" }
 egui_glow = { path = "../egui/crates/egui_glow" }
+egui_extras = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
 egui_kittest = { path = "../egui/crates/egui_kittest" }
 eframe = { path = "../egui/crates/eframe" }
+egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
 winit = { path = "../winit" }

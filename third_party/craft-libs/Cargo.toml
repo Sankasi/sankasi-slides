@@ -330,8 +330,10 @@ egui = { path = "../egui/crates/egui" }
 egui-winit = { path = "../egui/crates/egui-winit" }
 egui-wgpu = { path = "../egui/crates/egui-wgpu" }
 egui_glow = { path = "../egui/crates/egui_glow" }
+egui_extras = { git = "https://github.com/storytold/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
 egui_kittest = { path = "../egui/crates/egui_kittest" }
 eframe = { path = "../egui/crates/eframe" }
+egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "07c20531f89717e461c0f387dd1f9649553f9321" }
 winit = { path = "../winit" }
 
 # symphonia's FLAC decoder restores LPC samples as `residual + (prediction as i32)`. In a valid

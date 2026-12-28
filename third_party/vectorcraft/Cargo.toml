@@ -144,6 +144,8 @@ lto = "thin"
 codegen-units = 1
 
 [patch.crates-io]
+hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "92d392cff132eaf53e13afff77f38b5c11b73aa0" }
+hayro-interpret = { git = "https://github.com/storytold/craft-libs", rev = "92d392cff132eaf53e13afff77f38b5c11b73aa0" }
 krilla = { path = "../craft-libs/vendor/krilla" }
 ecolor = { path = "../egui/crates/ecolor" }
 emath = { path = "../egui/crates/emath" }
@@ -153,6 +155,8 @@ egui = { path = "../egui/crates/egui" }
 egui-winit = { path = "../egui/crates/egui-winit" }
 egui-wgpu = { path = "../egui/crates/egui-wgpu" }
 egui_glow = { path = "../egui/crates/egui_glow" }
+egui_extras = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
 egui_kittest = { path = "../egui/crates/egui_kittest" }
 eframe = { path = "../egui/crates/eframe" }
+egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
 winit = { path = "../winit" }
