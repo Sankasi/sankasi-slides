@@ -2,13 +2,13 @@
 <!-- AppStream metadata (software centres, Flathub). Template: package.sh and the Flatpak
      manifest substitute @VERSION@ and @DATE@ from Cargo.toml and the build date. -->
 <component type="desktop-application">
-  <id>ai.storyteller.deckcraft</id>
+  <id>sankasi-slides</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT OR Apache-2.0</project_license>
-  <name>DeckCraft</name>
+  <name>Slides</name>
   <summary>Create and present slide decks</summary>
   <developer id="ai.storyteller">
-    <name>Learning Machines LLC</name>
+    <name>Slides</name>
   </developer>
   <description>
     <p>
@@ -20,8 +20,8 @@
       Every action is also a command that the command line and AI agents (through MCP) can drive.
     </p>
   </description>
-  <launchable type="desktop-id">ai.storyteller.deckcraft.desktop</launchable>
-  <icon type="stock">ai.storyteller.deckcraft</icon>
+  <launchable type="desktop-id">sankasi-slides.desktop</launchable>
+  <icon type="stock">sankasi-slides</icon>
   <!-- Only url types known to appstream 0.15 (Ubuntu 22.04, where CI validates): no vcs-browser. -->
   <url type="homepage">https://getartcraft.com/apps/deckcraft</url>
   <url type="bugtracker">https://github.com/storytold/deckcraft/issues</url>

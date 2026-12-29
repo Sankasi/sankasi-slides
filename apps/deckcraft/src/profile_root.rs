@@ -23,8 +23,8 @@ fn spec_with(env: impl Fn(&str) -> Option<OsString>) -> AppProfileSpec {
         app_id: APP_ID,
         display_name: "DeckCraft",
         stable_dir_names: STABLE_DIR_NAMES,
-        stable_package_id: "ai.storyteller.deckcraft",
-        nightly_package_id: "ai.storyteller.deckcraft.nightly",
+        stable_package_id: "sankasi-slides",
+        nightly_package_id: "sankasi-slides.nightly",
         profile_root_env: None,
         forbidden_env_vars: &[],
         portable_markers: &crate::app_dirs::PORTABLE_MARKERS,
@@ -63,8 +63,8 @@ fn extra_forbidden_roots(env: impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf>
         let mut roots = vec![PathBuf::from("/Applications/DeckCraft.app")];
         if let Some(home) = non_empty_abs(&env, "HOME") {
             let library = home.join("Library");
-            roots.push(library.join("Preferences/ai.storyteller.deckcraft.plist"));
-            roots.push(library.join("Saved Application State/ai.storyteller.deckcraft.savedState"));
+            roots.push(library.join("Preferences/sankasi-slides.plist"));
+            roots.push(library.join("Saved Application State/sankasi-slides.savedState"));
             roots.push(home.join("Applications/DeckCraft.app"));
         }
         roots
@@ -74,7 +74,7 @@ fn extra_forbidden_roots(env: impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf>
         let mut roots = vec![PathBuf::from("/usr/bin/deckcraft"), PathBuf::from("/usr/local/bin/deckcraft"), PathBuf::from("/opt/deckcraft")];
         // The stable Flatpak keeps its data in its own per-app folder.
         if let Some(home) = non_empty_abs(&env, "HOME") {
-            roots.push(home.join(".var/app/ai.storyteller.deckcraft"));
+            roots.push(home.join(".var/app/sankasi-slides"));
         }
         roots
     }
@@ -132,8 +132,8 @@ mod tests {
         assert_eq!(s.app_id, "deckcraft");
         assert_eq!(s.display_name, "DeckCraft");
         assert_eq!(s.stable_dir_names, &["DeckCraft", "deckcraft"]);
-        assert_eq!(s.stable_package_id, "ai.storyteller.deckcraft");
-        assert_eq!(s.nightly_package_id, "ai.storyteller.deckcraft.nightly");
+        assert_eq!(s.stable_package_id, "sankasi-slides");
+        assert_eq!(s.nightly_package_id, "sankasi-slides.nightly");
         assert_eq!(s.profile_root_env, None);
         assert!(s.forbidden_env_vars.is_empty());
         assert_eq!(s.portable_markers, &["portable.txt"]);
@@ -159,15 +159,15 @@ mod tests {
         {
             assert!(roots.contains(&PathBuf::from("/Applications/DeckCraft.app")));
             assert!(roots.contains(&PathBuf::from("/home/me/Applications/DeckCraft.app")));
-            assert!(roots.contains(&PathBuf::from("/home/me/Library/Preferences/ai.storyteller.deckcraft.plist")));
-            assert!(roots.contains(&PathBuf::from("/home/me/Library/Saved Application State/ai.storyteller.deckcraft.savedState")));
+            assert!(roots.contains(&PathBuf::from("/home/me/Library/Preferences/sankasi-slides.plist")));
+            assert!(roots.contains(&PathBuf::from("/home/me/Library/Saved Application State/sankasi-slides.savedState")));
         }
         #[cfg(all(unix, not(target_os = "macos")))]
         {
             assert!(roots.contains(&PathBuf::from("/usr/bin/deckcraft")));
             assert!(roots.contains(&PathBuf::from("/usr/local/bin/deckcraft")));
             assert!(roots.contains(&PathBuf::from("/opt/deckcraft")));
-            assert!(roots.contains(&PathBuf::from("/home/me/.var/app/ai.storyteller.deckcraft")));
+            assert!(roots.contains(&PathBuf::from("/home/me/.var/app/sankasi-slides")));
         }
     }
 

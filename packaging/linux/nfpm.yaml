@@ -16,7 +16,7 @@ maintainer: ${DECKCRAFT_MAINTAINER}
 vendor: Learning Machines LLC
 homepage: https://getartcraft.com/apps/deckcraft
 license: MIT OR Apache-2.0
-description: |-
+description: Slides by Sankasi (based on deckcraft by the ArtCraft Team)
   Open-source, native presentation app that works the way PowerPoint users
   expect. Themes, layouts, shapes, pictures, tables, charts, transitions and
   animations; opens and saves PowerPoint (.pptx) files; full-screen slide show
@@ -83,8 +83,8 @@ contents:
   # in by package.sh (a Nightly renames them), which also drops the mime entry when none is staged.
   - src: ${STAGE}/usr/share/applications/${NFPM_DESK_ID}.desktop
     dst: /usr/share/applications/${NFPM_DESK_ID}.desktop
-  - src: ${STAGE}/usr/share/mime/packages/ai.storyteller.deckcraft.xml
-    dst: /usr/share/mime/packages/ai.storyteller.deckcraft.xml
+  - src: ${STAGE}/usr/share/mime/packages/sankasi-slides.xml
+    dst: /usr/share/mime/packages/sankasi-slides.xml
   - src: ${STAGE}/usr/share/metainfo/${NFPM_DESK_ID}.metainfo.xml
     dst: /usr/share/metainfo/${NFPM_DESK_ID}.metainfo.xml
   - src: ${STAGE}/usr/share/icons/hicolor/
