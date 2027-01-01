@@ -153,6 +153,22 @@ mod tests {
     }
 
     #[test]
+    fn write_file_to_a_directory_keeps_the_old_file_and_cleans_up() {
+        // A rename over a directory fails: the old file must stay, and the
+        // temporary sibling must be removed, not left beside it.
+        let dir = std::env::temp_dir().join(format!("deckcraft_io_rename_fail_{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&dir);
+        let target = dir.join("deck.pptx");
+        std::fs::create_dir(&target).unwrap();
+        let res = write_file(target.to_str().unwrap(), b"new");
+        assert!(res.is_err(), "renaming a file over a directory must fail");
+        assert!(target.is_dir(), "the old entry is untouched");
+        let leftovers: Vec<_> = std::fs::read_dir(&dir).unwrap().filter_map(|e| e.ok()).filter(|e| e.file_name().to_string_lossy().contains(".saving")).collect();
+        assert!(leftovers.is_empty(), "no temporary sibling left behind: {leftovers:?}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
     fn write_file_overwrites_file_with_name_near_the_length_limit() {
         let dir = std::env::temp_dir().join("deckcraft_io_long_name_test");
         let _ = std::fs::create_dir_all(&dir);
