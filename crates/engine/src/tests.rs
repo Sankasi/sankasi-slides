@@ -10091,3 +10091,21 @@ fn restoring_the_artistic_original_drops_the_stale_svg() {
     s.execute("picture.reset", &json!({})).unwrap();
     assert!(state_of(&s).0.is_some(), "reset with no effect in place keeps the vector");
 }
+
+#[test]
+fn journey_picture_on_a_title_and_content_slide() {
+    // The BL14149 journey: file.new, slide.new with title and body, then
+    // insert.picture with base64 data, a name and a rect.
+    let mut s = Session::with_new();
+    s.execute("file.new", &json!({})).unwrap();
+    s.execute(
+        "slide.new",
+        &json!({"layout": "titleAndContent", "title": "Pictures", "body": "This slide carries a picture, inserted from a file."}),
+    )
+    .unwrap();
+    let png = deckcraft_render::Image { width: 4, height: 4, pixels: [200, 30, 30, 255].repeat(16) }.to_png();
+    let r = s
+        .execute("insert.picture", &json!({"data": cmd::base64_encode(&png), "name": "pic.png", "rect": [100, 100, 400, 300]}))
+        .unwrap();
+    assert!(r["id"].is_number(), "insert.picture returns an id: {r}");
+}
