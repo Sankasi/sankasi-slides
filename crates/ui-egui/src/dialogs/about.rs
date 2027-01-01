@@ -63,6 +63,7 @@ mod tests {
     use egui_kittest::kittest::Queryable as _;
     use serde_json::json;
 
+    use super::about_info;
     use crate::{Services, SlideApp};
 
     fn about(hide_community: bool) -> egui_kittest::Harness<'static, SlideApp> {
