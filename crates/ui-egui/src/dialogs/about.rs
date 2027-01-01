@@ -18,7 +18,7 @@ fn about_info(show_community: bool) -> AboutInfo {
     )
     .mark(AboutImage::svg(crate::flavor::app_name(), include_bytes!("../../../../assets/app-icon/deckcraft-mark.svg")));
     let _ = (show_community, links::DISCORD, AboutLink::new("", ""));
-    info.built_with(tl!("MIT OR Apache-2.0 · © 2026 ArtCraft Team and the DeckCraft contributors"))
+    info.built_with(tl!("MIT OR Apache-2.0 · © 2026 Sankasi"))
 }
 
 /// "Version X.Y.Z", with the build of [`build_version`].
@@ -73,6 +73,18 @@ mod tests {
         harness.state_mut().run("app.about", json!({})).unwrap();
         harness.run_steps(3);
         harness
+    }
+
+    #[test]
+    fn about_info_names_only_sankasi() {
+        let info = about_info(false);
+        assert_eq!(info.app_name.as_str(), crate::flavor::app_name());
+        assert_eq!(info.built_with.as_str(), "MIT OR Apache-2.0 · © 2026 Sankasi");
+        for text in [info.blurb.as_str(), info.built_with.as_str()] {
+            assert!(!text.contains("ArtCraft"), "upstream name in {text:?}");
+            assert!(!text.contains("DeckCraft"), "upstream name in {text:?}");
+        }
+        assert!(info.links.is_empty(), "About has no upstream links");
     }
 
     #[test]
