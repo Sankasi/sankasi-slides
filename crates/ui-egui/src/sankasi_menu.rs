@@ -208,3 +208,21 @@ pub(crate) fn frame(app: &SlideApp, ctx: &egui::Context) {
         native.sync_with(shown, || layout(shown, Target::Linux, &options));
     });
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Every hand-placed top-bar row names a command that exists (engine or UI list) and is
+    /// not excluded: a row for a missing command would be silently dropped by `build`.
+    #[test]
+    fn fixed_rows_name_existing_commands() {
+        let session = deckcraft_engine::Session::new();
+        let mut known: std::collections::HashSet<&'static str> = session.commands().into_iter().map(|c| c.id).collect();
+        known.extend(crate::app::catalog::UI_COMMANDS.iter().map(|c| c.id));
+        for &(top, id) in FIXED {
+            assert!(known.contains(id), "{top} row {id} has no command");
+            assert!(!NEVER.contains(&id), "{top} row {id} is in NEVER and would be dropped");
+        }
+    }
+}
