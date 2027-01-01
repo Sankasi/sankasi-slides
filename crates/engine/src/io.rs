@@ -163,7 +163,8 @@ mod tests {
         let res = write_file(target.to_str().unwrap(), b"new");
         assert!(res.is_err(), "renaming a file over a directory must fail");
         assert!(target.is_dir(), "the old entry is untouched");
-        let leftovers: Vec<_> = std::fs::read_dir(&dir).unwrap().filter_map(|e| e.ok()).filter(|e| e.file_name().to_string_lossy().contains(".saving")).collect();
+        let leftovers: Vec<_> =
+            std::fs::read_dir(&dir).unwrap().filter_map(|e| e.ok()).filter(|e| e.file_name().to_string_lossy().contains(".saving")).collect();
         assert!(leftovers.is_empty(), "no temporary sibling left behind: {leftovers:?}");
         let _ = std::fs::remove_dir_all(&dir);
     }
