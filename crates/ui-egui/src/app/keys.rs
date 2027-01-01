@@ -20,6 +20,20 @@ impl SlideApp {
     /// Applies only the raw input this pass receives after the framework has routed owned keys.
     /// A second pass has no earlier pass's events or queued key state to replay.
     pub(super) fn keyboard(&mut self, ctx: &egui::Context) {
+        // Ctrl+Q and Super+Q quit from anywhere, including the start screen: the window's
+        // close path asks about unsaved presentations, as the top bar's Quit row does.
+        for event in ctx.input(|input| input.events.clone()) {
+            if let egui::Event::Key { key: egui::Key::Q, pressed: true, modifiers, .. } = event
+                && (modifiers.command || modifiers.ctrl)
+            {
+                // The same close path the window's close button takes: unsaved presentations
+                // ask first, a clean app leaves at once.
+                if self.close_decision() == craft::ui::shell::embed::CloseDecision::Close {
+                    self.leave();
+                }
+                break;
+            }
+        }
         if crate::dialogs::modal_open(ctx) || self.palette_open {
             return;
         }

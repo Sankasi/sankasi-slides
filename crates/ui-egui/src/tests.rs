@@ -919,6 +919,18 @@ fn select_all_follows_the_focused_pane() {
     assert!(!st.selection.shapes.is_empty(), "canvas select all picks the shapes");
 }
 
+/// Ctrl+Q (the framework Quit command) must quit even with no document open: the start
+/// screen admits window.quit, so the key stage fires it and the close path leaves.
+#[test]
+fn ctrl_q_quits_with_no_document_open() {
+    let mut harness = harness();
+    harness.run_steps(2);
+    assert!(!harness.state().left);
+    harness.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Q);
+    harness.run_steps(3);
+    assert!(harness.state().left, "Ctrl+Q with no document open must leave the app");
+}
+
 fn harness() -> egui_kittest::Harness<'static, SlideApp> {
     crate::test_harness::harness(Session::new(), Services::default())
 }
