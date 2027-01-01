@@ -76,15 +76,14 @@ mod tests {
     }
 
     #[test]
-    fn embedded_about_hides_only_the_community_link() {
-        let normal = about(false);
-        assert!(normal.query_by_label("Join our community on Discord").is_some());
-        assert!(normal.query_by_label("getartcraft.com/apps/deckcraft").is_some());
-        assert!(normal.query_by_label("Source on GitHub").is_some());
-
-        let embedded = about(true);
-        assert!(embedded.query_by_label("Join our community on Discord").is_none());
-        assert!(embedded.query_by_label("getartcraft.com/apps/deckcraft").is_some());
-        assert!(embedded.query_by_label("Source on GitHub").is_some());
+    fn about_has_no_upstream_links() {
+        // Sankasi Slides has no account, community or updater links: the About page
+        // names no upstream site in either mode.
+        for hide in [false, true] {
+            let h = about(hide);
+            assert!(h.query_by_label("Join our community on Discord").is_none());
+            assert!(h.query_by_label("getartcraft.com/apps/deckcraft").is_none());
+            assert!(h.query_by_label("Source on GitHub").is_none());
+        }
     }
 }

@@ -61,6 +61,7 @@ pub static UI_COMMANDS: &[UiCommand] = &[
         params: "{layout?, perPage?, slides?, includeHidden?, frame?, paper?: letter|a4|legal|a3, orientation?: portrait|landscape}",
     },
     UiCommand { id: "app.about", label: "About Slides", params: "{}" },
+    UiCommand { id: "app.checkUpdates", label: "Check for Updates", params: "{}" },
     UiCommand { id: "app.palette", label: "Command Palette", params: "{}" },
     UiCommand { id: "app.preferences", label: "Preferences…", params: "{}" },
     UiCommand { id: "app.language", label: "Interface Language", params: "{language?: auto|en|de|fr|es} → {language, current, available}" },

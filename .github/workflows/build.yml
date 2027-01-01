@@ -33,7 +33,7 @@ jobs:
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             build-essential pkg-config cmake clang git curl ca-certificates python3 binutils dpkg-dev file \
             libwayland-dev libxkbcommon-dev libvulkan-dev libegl1-mesa-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev \
-            libfontconfig1-dev libfreetype-dev libssl-dev libasound2-dev libdbus-1-dev libgtk-3-dev fonts-noto-cjk
+            libfontconfig1-dev libfreetype-dev libssl-dev libasound2-dev libdbus-1-dev libgtk-3-dev fonts-noto-cjk fonts-dejavu-core
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Rust (pinned rustup-init, checksum checked)
         run: |
@@ -74,7 +74,7 @@ jobs:
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             build-essential pkg-config cmake clang git curl ca-certificates python3 \
             libwayland-dev libxkbcommon-dev libvulkan-dev libegl1-mesa-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev \
-            libfontconfig1-dev libfreetype-dev libssl-dev libasound2-dev libdbus-1-dev libgtk-3-dev fonts-noto-cjk
+            libfontconfig1-dev libfreetype-dev libssl-dev libasound2-dev libdbus-1-dev libgtk-3-dev fonts-noto-cjk fonts-dejavu-core
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Rust (pinned rustup-init, checksum checked)
         run: |
