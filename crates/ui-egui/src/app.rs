@@ -295,12 +295,6 @@ impl SlideApp {
         self.shown_fresh_status().or_else(|| self.standing_status.clone())
     }
 
-    /// Enables the desktop's automatic release check.
-    #[cfg(not(target_arch = "wasm32"))]
-    pub fn enable_update_checks(&mut self) {
-        updates_ui::enable(self);
-    }
-
     /// Starts the prepared update helper after settings have been saved.
     #[cfg(not(target_arch = "wasm32"))]
     pub fn start_pending_update(&mut self) {

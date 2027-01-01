@@ -1,5 +1,5 @@
-//! One background check at start-up (and on demand from Help) for a newer release, and the modal
-//! prompt that offers to update and restart. The flow itself is `craft::update::updater::Updater`.
+//! A check for a newer release, only when the person asks (Help > Check for Updates), and the
+//! modal prompt that offers to update and restart. The flow itself is `craft::update::updater::Updater`.
 
 use craft::ui::dialog::{DialogHost, DialogResult};
 use craft::ui::runtime::windows::{WindowAction, WindowHost};
@@ -18,8 +18,6 @@ pub(crate) struct Runtime {
     /// Managed installs keep only their notice, without even the constructor's version-override
     /// lookup. No check, install worker or restart helper can be created for them.
     updater: Result<Updater, &'static str>,
-    /// The desktop host turns the check at start on; tests and the web build leave it off.
-    enabled: bool,
     check_requested: bool,
 }
 
@@ -39,12 +37,8 @@ impl Runtime {
         } else {
             Ok(Updater::new(&crate::UPDATE_APP, VERSION))
         };
-        Self { updater, enabled: false, check_requested: false }
+        Self { updater, check_requested: false }
     }
-}
-
-pub(crate) fn enable(app: &mut SlideApp) {
-    app.updates_rt.enabled = true;
 }
 
 /// Help > Check for Updates…: checks native Stable, or explains how a managed install is updated.
@@ -69,8 +63,6 @@ pub(crate) fn tick(app: &mut SlideApp, ctx: &egui::Context) {
     let Ok(updater) = &mut rt.updater else { return };
     if std::mem::take(&mut rt.check_requested) {
         updater.check_now();
-    } else if rt.enabled {
-        updater.check_at_start();
     }
     updater.tick(ctx);
 }
@@ -148,7 +140,6 @@ mod tests {
         let app = h.state_mut();
         for (stable_services, flatpak, notice) in [(true, true, FLATPAK_UPDATES), (false, true, FLATPAK_UPDATES), (false, false, NIGHTLY_UPDATES)] {
             app.updates_rt = Runtime::new(stable_services, flatpak);
-            enable(app);
             assert_eq!(app.run("app.checkUpdates", serde_json::json!({})).unwrap_err(), notice);
             assert!(!app.updates_rt.check_requested, "a refused check must not be queued");
             assert_eq!(offer(app, "v99.0.0").unwrap_err(), notice);
@@ -163,5 +154,17 @@ mod tests {
             assert_eq!(app.updates_rt.updater.as_ref().err(), Some(&notice), "managed installs have no self-updater");
             assert!(!host.is_open::<UpdateCheckDialog>());
         }
+    }
+
+    /// No check starts at start-up: only a click on Check for Updates asks the network.
+    #[test]
+    fn no_check_starts_without_a_click() {
+        let mut h = crate::test_harness::harness(deckcraft_engine::Session::new(), crate::Services::default());
+        let ctx = h.ctx.clone();
+        let app = h.state_mut();
+        app.updates_rt = Runtime::new(true, false);
+        ctx.run_ui(egui::RawInput::default(), |ui| tick(app, ui.ctx())).textures_delta.clear();
+        let updater = app.updates_rt.updater.as_ref().expect("native Stable has a self-updater");
+        assert_eq!(*updater.status(), Status::Idle, "a tick with no request must not start a check");
     }
 }
