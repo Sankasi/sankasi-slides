@@ -26,8 +26,10 @@ impl SlideApp {
             if let egui::Event::Key { key: egui::Key::Q, pressed: true, modifiers, .. } = event
                 && (modifiers.command || modifiers.ctrl)
             {
-                // The same close path the window's close button takes: unsaved presentations
-                // ask first, a clean app leaves at once.
+                // Ask the window to close: embed::logic runs the close path, which asks
+                // about unsaved presentations first. leave() too, so the app leaves even
+                // where the close request is only seen by the next frame.
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
                 if self.close_decision() == craft::ui::shell::embed::CloseDecision::Close {
                     self.leave();
                 }
