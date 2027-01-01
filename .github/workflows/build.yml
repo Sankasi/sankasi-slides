@@ -35,6 +35,10 @@ jobs:
             libwayland-dev libxkbcommon-dev libvulkan-dev libegl1-mesa-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev \
             libfontconfig1-dev libfreetype-dev libssl-dev libasound2-dev libdbus-1-dev libgtk-3-dev fonts-noto-cjk fonts-dejavu-core
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Translations (craft-i18n at craft-i18n.rev)
+        run: |
+          git clone --quiet https://github.com/storytold/craft-i18n.git craft-i18n
+          git -C craft-i18n checkout --quiet "$(cat craft-i18n.rev)"
       - name: Rust (pinned rustup-init, checksum checked)
         run: |
           curl -sSfL -o /tmp/rustup-init "https://static.rust-lang.org/rustup/archive/${RUSTUP_INIT_VERSION}/x86_64-unknown-linux-gnu/rustup-init"
@@ -51,6 +55,9 @@ jobs:
           key: package-${{ hashFiles('Cargo.lock', 'rust-toolchain.txt') }}
           restore-keys: package-
       - name: Package (.deb)
+        env:
+          CRAFT_I18N_DIR: ${{ github.workspace }}/craft-i18n
+          CRAFT_I18N_REQUIRED: "1"
         run: bash packaging/build-deb.sh dist
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -76,6 +83,10 @@ jobs:
             libwayland-dev libxkbcommon-dev libvulkan-dev libegl1-mesa-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev \
             libfontconfig1-dev libfreetype-dev libssl-dev libasound2-dev libdbus-1-dev libgtk-3-dev fonts-noto-cjk fonts-dejavu-core
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Translations (craft-i18n at craft-i18n.rev)
+        run: |
+          git clone --quiet https://github.com/storytold/craft-i18n.git craft-i18n
+          git -C craft-i18n checkout --quiet "$(cat craft-i18n.rev)"
       - name: Rust (pinned rustup-init, checksum checked)
         run: |
           curl -sSfL -o /tmp/rustup-init "https://static.rust-lang.org/rustup/archive/${RUSTUP_INIT_VERSION}/x86_64-unknown-linux-gnu/rustup-init"
@@ -92,4 +103,7 @@ jobs:
           key: tests-${{ hashFiles('Cargo.lock', 'rust-toolchain.txt') }}
           restore-keys: tests-
       - name: Tests (this app's own crates)
+        env:
+          CRAFT_I18N_DIR: ${{ github.workspace }}/craft-i18n
+          CRAFT_I18N_REQUIRED: "1"
         run: cargo test --release --locked --workspace
